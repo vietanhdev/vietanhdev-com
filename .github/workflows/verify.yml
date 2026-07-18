@@ -1,0 +1,36 @@
+name: Verify production
+
+# The config only matters once it's actually serving, so check the live domain
+# rather than the repo. Runs on every push, and daily — a verification file that
+# silently starts 404ing (a redirect rule changed, a DNS edit, an expired cert)
+# would otherwise be invisible until Flathub quietly dropped the checkmark.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "URL to verify (e.g. a Vercel preview). Defaults to production."
+        required: false
+        default: ""
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Give a push-triggered run time to actually finish deploying before we
+      # assert on it; otherwise the first run after a config change races Vercel.
+      - name: Wait for deployment to settle
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Verify
+        run: |
+          set -euo pipefail
+          base="${{ github.event.inputs.base_url }}"
+          if [ -z "${base}" ]; then base="https://vietanhdev.com"; fi
+          bash scripts/verify.sh "${base}"

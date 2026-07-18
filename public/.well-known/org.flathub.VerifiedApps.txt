@@ -1,0 +1,17 @@
+# Flathub domain verification for vietanhdev.com
+#
+# Flathub maps an app-id to a domain by dropping the first component and
+# reversing the rest: com.vietanhdev.bulwark -> vietanhdev.com. It fetches this
+# file over HTTPS and looks for the app's token on a line of its own.
+#
+# Lines starting with '#' are ignored, so these comments are safe to keep.
+#
+# TO FILL IN: replace the placeholder line below with the real token from
+#   https://flathub.org/developer-portal  (Apps -> Bulwark -> Verification)
+# The token only exists once the app is PUBLISHED on Flathub and you have
+# collaborator access to its repository — there is no way to pre-generate it.
+# Until then this file deploys fine and simply verifies nothing.
+#
+# One token per line if more apps are verified under this domain later.
+
+REPLACE_ME_WITH_FLATHUB_TOKEN
