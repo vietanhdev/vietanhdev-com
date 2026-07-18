@@ -4,14 +4,14 @@
 # reversing the rest: com.vietanhdev.bulwark -> vietanhdev.com. It fetches this
 # file over HTTPS and looks for the app's token on a line of its own.
 #
-# Lines starting with '#' are ignored, so these comments are safe to keep.
+# Lines starting with '#' are ignored, so these comments are safe to keep, and
+# a comments-only file is exactly what Flathub's submission bot asks for: it
+# wants an "empty" file at this URL to confirm you intend to verify the domain.
 #
-# TO FILL IN: replace the placeholder line below with the real token from
+# TO FILL IN: add the real token on its own line at the end of this file, from
 #   https://flathub.org/developer-portal  (Apps -> Bulwark -> Verification)
 # The token only exists once the app is PUBLISHED on Flathub and you have
 # collaborator access to its repository — there is no way to pre-generate it.
 # Until then this file deploys fine and simply verifies nothing.
 #
 # One token per line if more apps are verified under this domain later.
-
-REPLACE_ME_WITH_FLATHUB_TOKEN
