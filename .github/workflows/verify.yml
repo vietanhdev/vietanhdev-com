@@ -28,9 +28,17 @@ jobs:
         if: github.event_name == 'push'
         run: sleep 45
 
+      # Checks the Vercel production URL, not vietanhdev.com — that domain still
+      # points at the old Cloudflare redirect, so asserting on it would leave this
+      # workflow red from the first commit, and a permanently-red check is one you
+      # stop reading. AFTER the DNS cutover, change DEFAULT_BASE to
+      # https://vietanhdev.com: that is the URL Flathub actually fetches, and it is
+      # the one worth watching daily.
       - name: Verify
+        env:
+          DEFAULT_BASE: https://vietanhdev-com.vercel.app
         run: |
           set -euo pipefail
           base="${{ github.event.inputs.base_url }}"
-          if [ -z "${base}" ]; then base="https://vietanhdev.com"; fi
+          if [ -z "${base}" ]; then base="${DEFAULT_BASE}"; fi
           bash scripts/verify.sh "${base}"
